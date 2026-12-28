@@ -177,7 +177,10 @@
 
 ### 上線實測（`BASE=https://aedpulse-hk.vercel.app node scripts/shoot-live.mjs`）
 
-- LIVE_STATUS_PLACEHOLDER
+- API `/api/aeds`：HTTP 200、`source: "live"`、`fetchedAt 2026-12-28T01:34:19Z`（09:34 HKT）、**4,813** 部 AED（消防處 4,830 ＋ 民安隊 4 − 21 重複；1 無效座標剔除）、18 區齊全（`byDistrict` A–T）、`aeds.length === counts.total`、**1,817,791 bytes**、199 ms、**`x-vercel-id: pdx1::hkg1::…`**（function 喺 **hkg1** 執行）、`x-vercel-cache: HIT`（Vercel edge 把 `Cache-Control` 正規化做 `public`；本地 `next start` 實測 `public, s-maxage=3600, stale-while-revalidate=3600`，第二次請求 16 ms）。
+- 三視口（1440×900、980×1400、390×844）：全部 HTTP 200、`mode: live`、無快照提示、**0 console error、0 hydration warning、0 pageerror、0 橫向溢出**；品牌 `🫀 香港 AED 急救雷達 · AEDPulse HK` 喺左上（桌面 left 70 / top 10；手機 left 58 / top 19）；58 個聚類＋圖磚、24 張 AED 卡；預設中環最近 AED 係「中環站」，`約 10 m · 步行 1 分鐘`。
+- 桌面操作全過：`24 小時開放` → 顯示 4,276；18 區中西區 → 337（第一位中西區中環站）；搜尋「旺角」→ 41（第一位「旺角(柏景灣)總站」）；撳第一張卡 → Leaflet popup「詳細位置：3號月台 (近月台監察亭)」＋ Google 地圖步行路線；收藏 → `fav-count 1`；EN → 品牌不變、`24-hour access`；Dark → `html.dark`；999／CPR 模式 → 4 步、`tel:999`、節拍器 1.3 秒後按壓 3 下、紅心 `data-beating="true"`、閂到 modal。
+- 截圖：`downloads/aedpulse-hk-desktop.png`（1440×900 viewport，2x = 2880×1800）、`downloads/aedpulse-hk-mobile.png`（390×844，2x = 780×1688）、`downloads/aedpulse-hk-tablet.png`（980×1400）；同一套 copy 去 `docs/` 俾 README 用。完整報告：`work/aed/live-report.json`。
 
 ---
 
