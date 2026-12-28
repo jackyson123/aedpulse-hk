@@ -1,0 +1,61 @@
+{
+  "name": "aedpulse-hk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "🫀 香港 AED 急救雷達 · AEDPulse HK — 全港消防處「AED Anywhere」＋民眾安全服務隊 AED 開放數據互動地圖、最近 AED 導航、24 小時/公眾可用/地面層篩選，同埋 110 BPM CPR 急救節拍器。",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "data:snapshot": "tsx scripts/build-snapshot.ts",
+    "data:districts": "python3 scripts/build-districts.py"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "lucide-react": "0.469.0",
+    "next": "15.5.29",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/leaflet": "^1.9.20",
+    "@types/leaflet.markercluster": "^1.5.5",
+    "@types/node": "^22.12.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.1",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.39.1",
+    "eslint-config-next": "15.5.29",
+    "postcss": "8.5.34",
+    "tailwindcss": "3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "keywords": [
+    "hong-kong",
+    "aed",
+    "defibrillator",
+    "cpr",
+    "fire-services-department",
+    "fsd",
+    "civil-aid-service",
+    "cas",
+    "emergency",
+    "open-data",
+    "leaflet",
+    "nextjs"
+  ]
+}
